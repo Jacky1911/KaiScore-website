@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KaiScore Support</title>
+  <meta name="description" content="Help and contact information for KaiScore, a sheet music manager for iPad.">
+  <style>
+    /* ==========================================================================
+       1. THEME & EASY CUSTOMIZATION VARIABLES
+       Matches index.html (Dark / Editorial Frame + Light Mode Toggle)
+       ========================================================================== */
+    :root {
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      --font-display: "New York", "Iowan Old Style", Georgia, serif;
+      --transition-speed: 0.25s ease;
+    }
+
+    /* Dark Mode Palette (Default) */
+    [data-theme="dark"] {
+      --bg-page: #0c0d11;
+      --bg-glow: rgba(99, 102, 241, 0.22);
+      --bg-surface: #151821;
+      --bg-card: #12151e;
+      --border-subtle: rgba(255, 255, 255, 0.1);
+      --text-primary: #f5f7fb;
+      --text-secondary: #a1a9b8;
+      --text-kicker: #93a5ff;
+      --btn-bg: #ffffff;
+      --btn-text: #0c0d11;
+      --btn-hover: #e5e8f0;
+    }
+
+    /* Light Mode Palette */
+    [data-theme="light"] {
+      --bg-page: #f7f8fb;
+      --bg-glow: rgba(99, 102, 241, 0.14);
+      --bg-surface: #ffffff;
+      --bg-card: #ffffff;
+      --border-subtle: rgba(15, 23, 42, 0.09);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-kicker: #4f46e5;
+      --btn-bg: #0f172a;
+      --btn-text: #ffffff;
+      --btn-hover: #1e293b;
+    }
+
+    /* ==========================================================================
+       2. GLOBAL & RESET STYLES
+       ========================================================================== */
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 17px;
+      line-height: 1.62;
+      background-color: var(--bg-page);
+      background-image: radial-gradient(ellipse 75% 45% at 50% 10%, var(--bg-glow), transparent 70%);
+      background-repeat: no-repeat;
+      color: var(--text-primary);
+      transition: background-color var(--transition-speed), color var(--transition-speed);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--text-kicker); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ==========================================================================
+       3. TOP NAVIGATION BAR
+       ========================================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+      background: color-mix(in srgb, var(--bg-page) 82%, transparent);
+    }
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 0.98rem;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+    .brand:hover { text-decoration: none; }
+    .brand-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      object-fit: cover;
+      background: linear-gradient(135deg, #4f46e5, #06b6d4);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+    .nav-links a { color: var(--text-secondary); }
+    .nav-links a:hover,
+    .nav-links a[aria-current="page"] { color: var(--text-primary); text-decoration: none; }
+    .nav-links a[aria-current="page"] { font-weight: 600; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .nav-download {
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: background var(--transition-speed), transform 0.15s ease;
+    }
+    .nav-download:hover { background: var(--btn-hover); transform: translateY(-1px); text-decoration: none; }
+    .theme-toggle {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color var(--transition-speed), background var(--transition-speed), transform 0.15s ease;
+    }
+    .theme-toggle:hover { border-color: var(--text-secondary); transform: translateY(-1px); }
+    .theme-toggle svg {
+      width: 18px; height: 18px; stroke: currentColor; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+    [data-theme="dark"] .icon-moon { display: none; }
+    [data-theme="light"] .icon-sun { display: none; }
+
+    /* ==========================================================================
+       4. DOCUMENT LAYOUT
+       ========================================================================== */
+    main { max-width: 760px; margin: 0 auto; padding: 56px 24px 80px; }
+    .doc-kicker {
+      margin: 0 0 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-kicker);
+    }
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 4.5vw, 3rem);
+      font-weight: 500;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      margin: 0 0 10px;
+    }
+    .meta {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin: 0 0 2.2rem;
+      padding-bottom: 1.4rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    h2 {
+      font-family: var(--font-display);
+      font-size: 1.42rem;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      margin: 2.3rem 0 0.6rem;
+    }
+    h3 { font-size: 1.06rem; font-weight: 600; margin: 1.3rem 0 0.25rem; }
+    p, li { margin: 0.55rem 0; color: var(--text-secondary); }
+    ul { padding-left: 1.3rem; }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 20px 22px;
+      margin: 1.25rem 0 2rem;
+      transition: background var(--transition-speed), border-color var(--transition-speed);
+    }
+    .card strong { color: var(--text-primary); }
+    details {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin: 10px 0;
+      transition: background var(--transition-speed), border-color var(--transition-speed);
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text-primary);
+      list-style: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    details[open] summary { margin-bottom: 8px; }
+
+    /* ==========================================================================
+       5. FOOTER
+       ========================================================================== */
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 28px 24px;
+    }
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+    .footer-links { display: flex; gap: 22px; }
+    .footer-links a { color: var(--text-secondary); }
+    .footer-links a:hover { color: var(--text-primary); text-decoration: none; }
+
+    @media (max-width: 780px) {
+      .nav-links { gap: 16px; font-size: 0.84rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">
+        <img id="app-icon" class="brand-icon" data-dark-src="assets/icon-dark.png" data-light-src="assets/icon-light.png" src="" alt="KaiScore Icon" />
+        <span>KaiScore</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html#features">Features</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="support.html" aria-current="page">Support</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-download" href="https://apps.apple.com/app/idYOUR_APP_ID" target="_blank" rel="noopener noreferrer">Download</a>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light mode" title="Toggle light/dark mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <p class="doc-kicker">Help Center</p>
+    <h1>KaiScore Support</h1>
+    <p class="meta">Help for KaiScore, a sheet music manager for iPad.</p>
+
+    <div class="card">
+      <strong>Contact us</strong>
+      <p>Email <a href="mailto:KaiScore.dev@gmail.com">KaiScore.dev@gmail.com</a>. We aim to reply within a few business days.</p>
+      <p>To help us fix a problem quickly, please include your iPad model, your iPadOS version, and what you were doing when it happened. Please don&#x27;t attach scores or recordings you&#x27;d rather keep private.</p>
+    </div>
+
+    <h2>Frequently asked questions</h2>
+    <details><summary>How do I back up my scores?</summary><p>In KaiScore&#x27;s Settings, open Backup &amp; Restore and choose Back Up Scores. Every score is saved as a .k41 file (its PDF, annotations and info), along with your recordings, library data and colour palettes, into a folder you choose. To bring everything back, use Restore From Backup Folder in the same place.</p></details>
+    <details><summary>Where are my files stored?</summary><p>Everything stays on your iPad. You can also see your score files in the Files app under On My iPad &gt; KaiScore.</p></details>
+    <details><summary>The tuner, recording or scanner isn&#x27;t working.</summary><p>These features need permission. Open iPadOS Settings &gt; Privacy &amp; Security (or Settings &gt; Apps &gt; KaiScore) and make sure Microphone (tuner and recording) and Camera (scanning) are turned on for KaiScore.</p></details>
+    <details><summary>Can I use a Bluetooth page-turn pedal?</summary><p>Yes. Bluetooth page-turn pedals and keyboards can control the app. Pair the pedal in iPadOS Settings &gt; Bluetooth first.</p></details>
+    <details><summary>I deleted the Welcome Guide. Can I get it back?</summary><p>Yes. In KaiScore&#x27;s Settings, choose Add Welcome Guide to Library.</p></details>
+    <details><summary>Does KaiScore collect my data?</summary><p>No. KaiScore has no accounts, servers, ads or analytics, and it makes no network requests. Read the full <a href="privacy.html">Privacy Policy</a>.</p></details>
+    <details><summary>How do I delete my data?</summary><p>Delete individual scores, recordings or notes inside the app, or delete the app to remove everything it stored on your iPad. Backups you saved to a folder are your own files; delete them in the Files app if you no longer want them.</p></details>
+    <details><summary>What do I need to run KaiScore?</summary><p>An iPad running iPadOS 26 or later.</p></details>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>&copy; 2026 KaiScore. All rights reserved.</span>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="support.html">Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const fallbackIcon = {
+      dark: "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4f46e5"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#g)"/><path d="M12 34 Q20 18 28 34 T44 34 T54 28" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/></svg>`),
+      light: "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4338ca"/><stop offset="100%" stop-color="#0891b2"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#g)"/><path d="M12 34 Q20 18 28 34 T44 34 T54 28" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/></svg>`)
+    };
+
+    const root = document.documentElement;
+    const toggleBtn = document.getElementById("theme-toggle");
+    const iconImg = document.getElementById("app-icon");
+
+    function loadThemeIcon(theme) {
+      const targetSrc = theme === "light" ? iconImg.dataset.lightSrc : iconImg.dataset.darkSrc;
+      const tester = new Image();
+      tester.onload = () => { iconImg.src = targetSrc; };
+      tester.onerror = () => { iconImg.src = fallbackIcon[theme]; };
+      tester.src = targetSrc;
+    }
+
+    function applyTheme(theme) {
+      root.setAttribute("data-theme", theme);
+      localStorage.setItem("site-theme", theme);
+      toggleBtn.setAttribute("aria-label", theme === "dark" ? "Switch to light mode" : "Switch to dark mode");
+      loadThemeIcon(theme);
+    }
+
+    const savedTheme = localStorage.getItem("site-theme") || "light";
+    applyTheme(savedTheme);
+
+    window.addEventListener("storage", (e) => {
+      if (e.key === "site-theme" && (e.newValue === "dark" || e.newValue === "light")) {
+        applyTheme(e.newValue);
+      }
+    });
+    window.addEventListener("pageshow", () => {
+      const latest = localStorage.getItem("site-theme") || "light";
+      if (root.getAttribute("data-theme") !== latest) {
+        applyTheme(latest);
+      }
+    });
+    toggleBtn.addEventListener("click", () => {
+      const current = root.getAttribute("data-theme");
+      applyTheme(current === "dark" ? "light" : "dark");
+    });
+  </script>
+</body>
+</html>

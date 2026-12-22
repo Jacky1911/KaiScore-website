@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yourappname.pages.dev/sitemap.xml  #NOTE: UPDATE SITE LINK (KEEP XML ENDING)

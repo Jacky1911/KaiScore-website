@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KaiScore Privacy Policy</title>
+  <meta name="description" content="Privacy policy for KaiScore, a sheet music manager for iPad.">
+  <style>
+    /* ==========================================================================
+       1. THEME & EASY CUSTOMIZATION VARIABLES
+       Matches index.html (Dark / Editorial Frame + Light Mode Toggle)
+       ========================================================================== */
+    :root {
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      --font-display: "New York", "Iowan Old Style", Georgia, serif;
+      --transition-speed: 0.25s ease;
+    }
+
+    /* Dark Mode Palette (Default) */
+    [data-theme="dark"] {
+      --bg-page: #0c0d11;
+      --bg-glow: rgba(99, 102, 241, 0.22);
+      --bg-surface: #151821;
+      --bg-card: #12151e;
+      --border-subtle: rgba(255, 255, 255, 0.1);
+      --text-primary: #f5f7fb;
+      --text-secondary: #a1a9b8;
+      --text-kicker: #93a5ff;
+      --btn-bg: #ffffff;
+      --btn-text: #0c0d11;
+      --btn-hover: #e5e8f0;
+    }
+
+    /* Light Mode Palette */
+    [data-theme="light"] {
+      --bg-page: #f7f8fb;
+      --bg-glow: rgba(99, 102, 241, 0.14);
+      --bg-surface: #ffffff;
+      --bg-card: #ffffff;
+      --border-subtle: rgba(15, 23, 42, 0.09);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-kicker: #4f46e5;
+      --btn-bg: #0f172a;
+      --btn-text: #ffffff;
+      --btn-hover: #1e293b;
+    }
+
+    /* ==========================================================================
+       2. GLOBAL & RESET STYLES
+       ========================================================================== */
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 17px;
+      line-height: 1.62;
+      background-color: var(--bg-page);
+      background-image: radial-gradient(ellipse 75% 45% at 50% 10%, var(--bg-glow), transparent 70%);
+      background-repeat: no-repeat;
+      color: var(--text-primary);
+      transition: background-color var(--transition-speed), color var(--transition-speed);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--text-kicker); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ==========================================================================
+       3. TOP NAVIGATION BAR
+       ========================================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+      background: color-mix(in srgb, var(--bg-page) 82%, transparent);
+    }
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 0.98rem;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+    .brand:hover { text-decoration: none; }
+    .brand-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      object-fit: cover;
+      background: linear-gradient(135deg, #4f46e5, #06b6d4);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+    .nav-links a { color: var(--text-secondary); }
+    .nav-links a:hover,
+    .nav-links a[aria-current="page"] { color: var(--text-primary); text-decoration: none; }
+    .nav-links a[aria-current="page"] { font-weight: 600; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .nav-download {
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: background var(--transition-speed), transform 0.15s ease;
+    }
+    .nav-download:hover { background: var(--btn-hover); transform: translateY(-1px); text-decoration: none; }
+    .theme-toggle {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color var(--transition-speed), background var(--transition-speed), transform 0.15s ease;
+    }
+    .theme-toggle:hover { border-color: var(--text-secondary); transform: translateY(-1px); }
+    .theme-toggle svg {
+      width: 18px; height: 18px; stroke: currentColor; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+    [data-theme="dark"] .icon-moon { display: none; }
+    [data-theme="light"] .icon-sun { display: none; }
+
+    /* ==========================================================================
+       4. DOCUMENT LAYOUT
+       ========================================================================== */
+    main { max-width: 760px; margin: 0 auto; padding: 56px 24px 80px; }
+    .doc-kicker {
+      margin: 0 0 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-kicker);
+    }
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 4.5vw, 3rem);
+      font-weight: 500;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      margin: 0 0 10px;
+    }
+    .meta {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin: 0 0 2.2rem;
+      padding-bottom: 1.4rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    h2 {
+      font-family: var(--font-display);
+      font-size: 1.42rem;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      margin: 2.3rem 0 0.6rem;
+    }
+    h3 { font-size: 1.06rem; font-weight: 600; margin: 1.3rem 0 0.25rem; }
+    p, li { margin: 0.55rem 0; color: var(--text-secondary); }
+    ul { padding-left: 1.3rem; }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 20px 22px;
+      margin: 1.25rem 0 2rem;
+      transition: background var(--transition-speed), border-color var(--transition-speed);
+    }
+    .card strong { color: var(--text-primary); }
+    details {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin: 10px 0;
+      transition: background var(--transition-speed), border-color var(--transition-speed);
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text-primary);
+      list-style: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    details[open] summary { margin-bottom: 8px; }
+
+    /* ==========================================================================
+       5. FOOTER
+       ========================================================================== */
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 28px 24px;
+    }
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+    .footer-links { display: flex; gap: 22px; }
+    .footer-links a { color: var(--text-secondary); }
+    .footer-links a:hover { color: var(--text-primary); text-decoration: none; }
+
+    @media (max-width: 780px) {
+      .nav-links { gap: 16px; font-size: 0.84rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">
+        <img id="app-icon" class="brand-icon" data-dark-src="assets/icon-dark.png" data-light-src="assets/icon-light.png" src="" alt="KaiScore Icon" />
+        <span>KaiScore</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html#features">Features</a>
+        <a href="privacy.html" aria-current="page">Privacy Policy</a>
+        <a href="support.html">Support</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-download" href="https://apps.apple.com/app/idYOUR_APP_ID" target="_blank" rel="noopener noreferrer">Download</a>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light mode" title="Toggle light/dark mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <p class="doc-kicker">Legal</p>
+    <h1>Privacy Policy</h1>
+    <p class="meta">KaiScore &middot; Effective date: 12/14/2026 &middot; Last updated: 12/21/2026</p>
+
+    <section id="s1"><h2>1. The short version</h2>
+      <p>KaiScore is a sheet music manager that works entirely on your device.</p>
+      <p>It does not collect your data as it doesn&#x27;t have any servers or an account system. There are no ads, no analytics, no crash-reporting services, no tracking across other apps or websites, and no third-party software development kits of any kind.</p>
+    </section>
+
+    <section id="s2"><h2>2. Who we are</h2>
+      <p>KaiScore is developed and published by Kai Stokes with the help of Jacky Li.</p>
+      <p>This policy covers the KaiScore app for iPads. It does not cover the App Store itself, Apple&#x27;s own services, or any website you reach by tapping a link.</p>
+    </section>
+
+    <section id="s3"><h2>3. What the app stores, and where</h2>
+      <p>Everything you put into KaiScore is stored locally, inside the app&#x27;s own storage on your device:</p>
+      <ul>
+        <li>sheet music files you import or scan (PDFs), and the app&#x27;s own .k41 score files, which pack a score together with its annotations</li>
+        <li>pencil, highlighter, text and symbol annotations you add</li>
+        <li>notes you type, including per-score and per-page notes</li>
+        <li>practice recordings you make with the microphone</li>
+        <li>metronome, tuner, display, gesture and palette settings</li>
+        <li>library details you enter: titles, composers, genres, durations, tag colours, saved tempos and repertoires</li>
+      </ul>
+      <p>None of the data outlined above leaves your device unless you choose to share or export it. It stays on your device until you delete it or delete the app.</p>
+      <p>The app&#x27;s storage folder is also visible to you in the Files app (under On My iPad &gt; KaiScore), so you can see and copy your own score files.</p>
+      <p>The app can produce its own backups. A backup is written only to a folder you choose yourself, using the system file picker. Where that backup goes, and who can read it, is decided by you and by iOS - not by us. If you save a backup to iCloud Drive or another synced folder, your cloud provider&#x27;s terms apply to it.</p>
+    </section>
+
+    <section id="s4"><h2>4. Permissions and its purpose</h2>
+      <h3>Camera</h3>
+      <p>Used only when you choose to scan physical sheet music. The pages are scanned by Apple&#x27;s on-device VisionKit framework and turned into a PDF on your device. Images are not uploaded anywhere, only imported into KaiScore.</p>
+      <h3>Microphone</h3>
+      <p>Used only when you start a recording or enable the tuner. The microphone is not used at any other time and never runs in the background.</p>
+      <h3>Files and folders</h3>
+      <p>Used only when you import a score or choose a backup folder. The app reads and writes only the items you pick.</p>
+      <p>You can revoke any of these permissions at any time in iOS Settings &gt; Privacy &amp; Security, or Settings &gt; Apps &gt; KaiScore. The related feature will stop working, and nothing else changes.</p>
+    </section>
+
+    <section id="s5"><h2>5. What we do not collect</h2>
+      <p>For clarity, we do not collect, and cannot access:</p>
+      <ul>
+        <li>your name, email address or phone number (unless you email us - see below)</li>
+        <li>your contacts, calendar, photos or location</li>
+        <li>your scores, annotations, notes or recordings</li>
+        <li>device identifiers, advertising identifiers or IP addresses</li>
+        <li>usage analytics, session recordings, crash logs or diagnostics</li>
+        <li>any payment or purchase information</li>
+      </ul>
+      <p>The app makes no network requests. It contains no advertising, no tracking and no third-party SDKs.</p>
+    </section>
+
+    <section id="s6"><h2>6. On-device processing</h2>
+      <p>Some features use Apple&#x27;s on-device frameworks:</p>
+      <ul>
+        <li>Vision and VisionKit, to recognise text on a scanned page and to run the document scanner</li>
+        <li>NaturalLanguage, to help detect composer names on a page</li>
+        <li>AVFoundation and Accelerate, for audio playback, recording, pitch analysis and the metronome&#x27;s spoken count (which uses the voices built into iOS)</li>
+        <li>GameController, so that Bluetooth page-turn pedals and keyboards can control the app</li>
+      </ul>
+      <p>This processing happens on your device. Page content and audio are not sent to Apple, to us, or to anyone else by these features.</p>
+    </section>
+
+    <section id="s7"><h2>7. When you share something</h2>
+      <p>KaiScore only shares content when you explicitly ask it to, for example by using the system share sheet to send a score or an annotated PDF, or by exporting a backup. In those cases the content goes wherever you send it - Mail, Messages, AirDrop, another app, a folder - and that destination&#x27;s own privacy practices apply.</p>
+      <p>We are not involved in, and cannot see, those transfers.</p>
+    </section>
+
+    <section id="s8"><h2>8. How long data is kept, and how to delete it</h2>
+      <p>Your content stays on your device for as long as you keep it.</p>
+      <ul>
+        <li>Delete an individual score, recording, note or repertoire inside the app to remove it from the app&#x27;s storage.</li>
+        <li>Delete the app to remove everything the app stored on the device. iOS removes the app&#x27;s container with it.</li>
+        <li>Backups you exported to a folder are files you own. Deleting the app does not delete them. Remove them in the Files app (or wherever you saved them) if you want them gone.</li>
+      </ul>
+      <p>Because we never receive your content, there is nothing for us to delete on your behalf, and no deletion request to send us.</p>
+    </section>
+
+    <section id="s9"><h2>9. Children&#x27;s privacy</h2>
+      <p>KaiScore is a general-purpose music tool. It is not directed at children, and it does not collect personal information from anyone, including children.</p>
+      <p>If a child uses the app under a parent&#x27;s or school&#x27;s device, the same applies: the app stores content locally and sends nothing to us.</p>
+    </section>
+
+    <section id="s10"><h2>10. Your privacy rights</h2>
+      <p>Laws such as the GDPR and UK GDPR (Europe and the UK), the Australian Privacy Act, and the California Consumer Privacy Act give people rights over personal information held about them - access, correction, deletion, portability, and objection to certain processing.</p>
+      <p>We do not hold personal information about you, so there is no stored profile to access, correct, export or delete. You already control all of the app&#x27;s content directly on your device.</p>
+      <p>If you email us, we receive your email address and whatever you write. We use it only to reply to you and to fix the problem you reported, and we keep it only as long as needed for that. You can ask us to delete that correspondence at any time by writing to <a href="mailto:KaiScore.dev@gmail.com">KaiScore.dev@gmail.com</a>.</p>
+      <p>We do not sell or share personal information, and we do not use it for targeted advertising.</p>
+    </section>
+
+    <section id="s11"><h2>11. Security</h2>
+      <p>Because everything stays on your device, the security of your content depends on the security of your device: your passcode, Face ID or Touch ID, and iOS&#x27;s own file protection.</p>
+      <p>Scores saved in the app&#x27;s .k41 format are compressed and include a checksum so the app can detect a damaged file. They are not encrypted or password-protected, so treat .k41 files and backups like any other copy of your files, and do not store anything sensitive in them.</p>
+      <p>We recommend keeping iOS up to date and enabling a device passcode.</p>
+    </section>
+
+    <section id="s12"><h2>12. Third-party services</h2>
+      <p>KaiScore includes no third-party analytics, advertising, crash-reporting, social or payment SDKs.</p>
+      <p>The app is distributed through Apple&#x27;s App Store. Apple may collect information about downloads, purchases and app usage as part of operating the store; that is covered by Apple&#x27;s privacy policy, not this one.</p>
+      <p>If you follow a link out of the app (for example to email us), the destination&#x27;s privacy policy applies.</p>
+    </section>
+
+    <section id="s13"><h2>13. Changes to this policy</h2>
+      <p>If a future version of KaiScore starts collecting data - for example if we add optional cloud sync - we will update this policy before that version ships, and we will say plainly what changed and why. The effective date at the top will change too.</p>
+      <p>Continuing to use the app after a policy update means you accept the updated policy. If you do not, you can stop using the app and delete it.</p>
+    </section>
+
+    <section id="s14"><h2>14. Contact</h2>
+      <p>Questions about this policy, or about privacy in KaiScore:</p>
+      <p>Kai Stokes and Jacky Li<br><a href="mailto:KaiScore.dev@gmail.com">KaiScore.dev@gmail.com</a></p>
+      <p>We aim to reply within a few business days.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>&copy; 2026 KaiScore. All rights reserved.</span>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="support.html">Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const fallbackIcon = {
+      dark: "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4f46e5"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#g)"/><path d="M12 34 Q20 18 28 34 T44 34 T54 28" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/></svg>`),
+      light: "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4338ca"/><stop offset="100%" stop-color="#0891b2"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#g)"/><path d="M12 34 Q20 18 28 34 T44 34 T54 28" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/></svg>`)
+    };
+
+    const root = document.documentElement;
+    const toggleBtn = document.getElementById("theme-toggle");
+    const iconImg = document.getElementById("app-icon");
+
+    function loadThemeIcon(theme) {
+      const targetSrc = theme === "light" ? iconImg.dataset.lightSrc : iconImg.dataset.darkSrc;
+      const tester = new Image();
+      tester.onload = () => { iconImg.src = targetSrc; };
+      tester.onerror = () => { iconImg.src = fallbackIcon[theme]; };
+      tester.src = targetSrc;
+    }
+
+    function applyTheme(theme) {
+      root.setAttribute("data-theme", theme);
+      localStorage.setItem("site-theme", theme);
+      toggleBtn.setAttribute("aria-label", theme === "dark" ? "Switch to light mode" : "Switch to dark mode");
+      loadThemeIcon(theme);
+    }
+
+    const savedTheme = localStorage.getItem("site-theme") || "light";
+    applyTheme(savedTheme);
+
+    window.addEventListener("storage", (e) => {
+      if (e.key === "site-theme" && (e.newValue === "dark" || e.newValue === "light")) {
+        applyTheme(e.newValue);
+      }
+    });
+    window.addEventListener("pageshow", () => {
+      const latest = localStorage.getItem("site-theme") || "light";
+      if (root.getAttribute("data-theme") !== latest) {
+        applyTheme(latest);
+      }
+    });
+    toggleBtn.addEventListener("click", () => {
+      const current = root.getAttribute("data-theme");
+      applyTheme(current === "dark" ? "light" : "dark");
+    });
+  </script>
+</body>
+</html>
